@@ -1,13 +1,13 @@
-<!--mostrar el formulario de registro-->
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Registro - Preguntas</title>
+    <link rel="stylesheet" href="/preguntas/public/assets/css/register.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
-<h1>Registro de usuario</h1>
+
 {{#errors}}
     <div style="color: red;">
         <ul>
@@ -18,47 +18,95 @@
     </div>
 {{/errors}}
 
-<form method="post" action="?controller=Auth&action=processRegister" enctype="multipart/form-data">
+<div class="container">
+    <div class="card">
+        <h1>Registro de usuario</h1>
 
+        <form method="POST" action="/preguntas/public/auth/processRegister" enctype="multipart/form-data">
+            <label>Nombre completo:</label>
+            <input type="text" name="nombre_completo" required>
 
-    <label>Nombre completo:</label><br>
-    <input type="text" name="nombre_completo" required><br><br>
+            <label>Año de nacimiento:</label>
+            <input type="number" name="anio_nacimiento" min="1900" max="2025" required>
 
-    <label>Año de nacimiento:</label><br>
-    <input type="number" name="anio_nacimiento" min="1900" max="2025" required><br><br>
+            <label>Sexo:</label>
+            <select name="sexo" required>
+                <option value="">Seleccione</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+                <option value="No especificar">Prefiero no cargarlo</option>
+            </select>
 
-    <label>Sexo:</label><br>
-    <select name="sexo" required>
-        <option value="">Seleccione</option>
-        <option value="Masculino">Masculino</option>
-        <option value="Femenino">Femenino</option>
-        <option value="No especificar">Prefiero no cargarlo</option>
-    </select><br><br>
+            <!-- Mapa y ubicación -->
+            <label>Seleccioná tu ubicación en el mapa:</label>
+            <div id="map"></div>
 
-    <label>País:</label><br>
-    <input type="text" name="pais" required><br><br>
+            <label>País:</label>
+            <input type="text" id="pais" name="pais" readonly required>
 
-    <label>Ciudad:</label><br>
-    <input type="text" name="ciudad" required><br><br>
+            <label>Ciudad:</label>
+            <input type="text" id="ciudad" name="ciudad" readonly required>
 
-    <label>Email:</label><br>
-    <input type="email" name="email" required><br><br>
+            <label>Email:</label>
+            <input type="email" name="email" required>
 
-    <label>Contraseña:</label><br>
-    <input type="password" name="password" required><br><br>
+            <label>Contraseña:</label>
+            <input type="password" name="password" required>
 
-    <label>Repetir contraseña:</label><br>
-    <input type="password" name="password_repeat" required><br><br>
+            <label>Repetir contraseña:</label>
+            <input type="password" name="password_repeat" required>
 
-    <label>Nombre de usuario:</label><br>
-    <input type="text" name="username" required><br><br>
+            <label>Nombre de usuario:</label>
+            <input type="text" name="username" required>
 
-    <label>Foto de perfil:</label><br>
-    <input type="file" name="foto_perfil" accept="image/*"><br><br>
+            <label>Foto de perfil:</label>
+            <input type="file" name="foto_perfil" accept="image/*">
 
-    <button type="submit">Registrarse</button>
-</form>
+            <button type="submit">Registrarse</button>
+        </form>
 
-<p><a href="?controller=Auth&action=login">¿Ya tenés cuenta? Iniciá sesión</a></p>
+        <p><a href="/preguntas/public/auth/login">¿Ya tenés cuenta? Iniciá sesión</a></p>
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Crear el mapa centrado en Argentina
+    var map = L.map('map').setView([-34.6, -58.4], 5);
+
+    // Agregar mapa base de OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var marker;
+
+    // Cuando el usuario hace clic en el mapa
+    map.on('click', function (e) {
+        var lat = e.latlng.lat;
+        var lng = e.latlng.lng;
+
+        // Sacar marcador anterior si existe
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        // Agregar nuevo marcador
+        marker = L.marker([lat, lng]).addTo(map);
+
+        // Llamar a la API de OpenStreetMap para obtener país y ciudad
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`)
+                .then(response => response.json())
+                .then(data => {
+                    var country = data.address.country || '';
+                    var city = data.address.city || data.address.town || data.address.village || '';
+                    document.getElementById('pais').value = country;
+                    document.getElementById('ciudad').value = city;
+                })
+                .catch(err => console.error('Error al obtener datos de ubicación:', err));
+    });
+</script>
 </body>
 </html>

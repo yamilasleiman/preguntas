@@ -1,0 +1,83 @@
+/* ===== Estilos base global ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5eede;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== Estructura centrada ===== */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ===== Card principal ===== */
+.card {
+    background: #fff8ec;
+    padding: 30px 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+/* ===== Título ===== */
+.card h1 {
+    text-align: center;
+    color: #4a3b27;
+    margin-bottom: 25px;
+}
+
+/* ===== Inputs y selects ===== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s ease;
+}
+
+input:focus, select:focus {
+    border-color: #b79b6f;
+}
+
+/* ===== Botones ===== */
+button {
+    background-color: #c9a56a;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #b38c4d;
+}
+
+/* ===== Enlaces ===== */
+p {
+    text-align: center;
+    margin-top: 10px;
+}
+
+p a {
+    color: #6b4b2b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+p a:hover {
+    text-decoration: underline;
+}

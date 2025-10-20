@@ -1,23 +1,38 @@
-<!-- mostrar formulario de login -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Login - Preguntas</title>
+    <link rel="stylesheet" href="/preguntas/public/assets/css/login.css">
+
 </head>
 <body>
-<h1>Iniciar sesión</h1>
+<div class="container">
+    <div class="card">
+        <h1>Iniciar sesión</h1>
 
-<form method="post" action="?controller=Auth&action=processLogin">
-    <label>Nombre de usuario o email:</label><br>
-    <input type="text" name="usuario" required><br><br>
+        {{#errors}}
+            <div style="color: red; margin-bottom: 10px;">
+                <ul>
+                    {{#.}}
+                        <li>{{.}}</li>
+                    {{/.}}
+                </ul>
+            </div>
+        {{/errors}}
 
-    <label>Contraseña:</label><br>
-    <input type="password" name="password" required><br><br>
+        <form method="POST" action="/preguntas/public/auth/processLogin">
+            <label>Nombre de usuario o email:</label>
+            <input type="text" name="usuario" required>
 
-    <button type="submit">Ingresar</button>
-</form>
+            <label>Contraseña:</label>
+            <input type="password" name="password" required>
 
-<p><a href="?controller=Auth&action=register">¿Todavía no tenés cuenta? Registrate acá</a></p>
+            <button type="submit">Ingresar</button>
+        </form>
+
+        <p><a href="/preguntas/public/auth/register">¿Todavía no tenés cuenta? Registrate acá</a></p>
+    </div>
+</div>
 </body>
 </html>

@@ -1,6 +1,10 @@
 <?php
 // Front Controller - Router limpio
 
+session_start();
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
@@ -20,7 +24,7 @@ spl_autoload_register(function ($class) {
 });
 
 
-$url = isset($_GET['url']) ? $_GET['url'] : '';
+$url = $_GET['url'] ?? '';
 $url = trim($url, '/');
 $segments = explode('/', $url);
 

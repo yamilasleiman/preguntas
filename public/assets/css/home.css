@@ -1,0 +1,87 @@
+@import url('general.css');
+
+/* ======= GENERAL ======= */
+body {
+    background-color: #fffaf0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ======= HEADER ======= */
+header {
+    background-color: #c9a56a; /* color de tus botones */
+    color: white;
+    padding: 10px 25px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content h2 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+/* ======= BOTÓN CERRAR SESIÓN ======= */
+.logout-btn {
+    background-color: #d9534f; /* rojo suave */
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.1s;
+}
+
+.logout-btn:hover {
+    background-color: #c9302c;
+    transform: scale(1.03);
+}
+
+/* ======= CONTENIDO PRINCIPAL ======= */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.welcome-card {
+    background-color: white;
+    border-radius: 14px;
+    padding: 30px 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    text-align: center;
+    max-width: 500px;
+}
+
+.welcome-card h1 {
+    color: #4a3b27;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    color: #5a4732;
+    font-size: 1em;
+}
+
+/* ======= FOOTER ======= */
+footer {
+    background-color: #c9a56a;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.9em;
+    margin-top: auto;
+}
